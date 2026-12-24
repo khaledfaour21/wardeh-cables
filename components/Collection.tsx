@@ -294,7 +294,16 @@ export function End({ en }: { en: boolean }) {
         </div>
       </div>
       <div className="endBottom">
-        <small>© {new Date().getFullYear()} Wardeh Cables</small>
+        <div className="endBottomBar">
+          <small>© {new Date().getFullYear()} Wardeh Cables</small>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            {en ? "Back to top" : "العودة للأعلى"}
+            <ArrowUp />
+          </button>
+        </div>
         <p className="endCredit">
           {en ? (
             <>
@@ -320,10 +329,6 @@ export function End({ en }: { en: boolean }) {
             </>
           )}
         </p>
-        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          {en ? "Back to top" : "العودة للأعلى"}
-          <ArrowUp />
-        </button>
       </div>
     </footer>
   );

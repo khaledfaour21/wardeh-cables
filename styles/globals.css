@@ -1488,13 +1488,19 @@ main > .uses {
 .useHead,
 .useBody strong,
 .result,
-.endBottom,
 footer a,
 footer small,
 .studioLinks {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+.endBottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
 }
 .useHead span,
 .useBody strong,
@@ -1608,10 +1614,18 @@ footer {
 }
 .result,
 .endBottom {
-  justify-content: space-between;
   border-top: 1px solid var(--line);
   margin-top: 22px;
   padding: 23px 0;
+}
+.result {
+  justify-content: space-between;
+}
+.endBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
 }
 .result output {
   font-size: 24px;
@@ -1707,15 +1721,17 @@ footer svg {
   font-size: 14px;
 }
 .endCredit {
-  flex: 1;
-  justify-content: center;
+  display: block;
+  width: 100%;
+  margin: 0;
   text-align: center;
   color: var(--sub);
   font-size: 14px;
-  line-height: 1.5;
-  gap: 0.25rem;
+  line-height: 1.55;
+  unicode-bidi: plaintext;
 }
 .endCredit a {
+  display: inline;
   font-weight: 700;
   margin-bottom: 0;
 }
@@ -1735,15 +1751,6 @@ footer svg {
   }
   .endTop > div:last-child {
     justify-self: start;
-  }
-  .endBottom {
-    flex-wrap: wrap;
-    gap: 12px 16px;
-  }
-  .endCredit {
-    flex: 1 1 100%;
-    order: 3;
-    justify-content: center;
   }
   .studioBlock #studio {
     min-height: 0;
