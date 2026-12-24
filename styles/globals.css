@@ -1706,6 +1706,19 @@ footer svg {
   margin: 0;
   font-size: 14px;
 }
+.endCredit {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.5;
+  gap: 0.25rem;
+}
+.endCredit a {
+  font-weight: 700;
+  margin-bottom: 0;
+}
 @media (max-width: 760px) {
   .uses,
   .feature,
@@ -1722,6 +1735,15 @@ footer svg {
   }
   .endTop > div:last-child {
     justify-self: start;
+  }
+  .endBottom {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+  .endCredit {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: center;
   }
   .studioBlock #studio {
     min-height: 0;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Plus, ArrowUp, Phone, MapPin } from "lucide-react";
-import { url, applications, company, Product } from "../lib/config";
+import { url, applications, company, zeroMedia, Product } from "../lib/config";
 import { SocialLinks } from "./SocialLinks";
 const info = [
   ["", ""],
@@ -295,6 +295,31 @@ export function End({ en }: { en: boolean }) {
       </div>
       <div className="endBottom">
         <small>© {new Date().getFullYear()} Wardeh Cables</small>
+        <p className="endCredit">
+          {en ? (
+            <>
+              Website by{" "}
+              <a
+                href={zeroMedia.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {zeroMedia.name}
+              </a>
+            </>
+          ) : (
+            <>
+              الموقع من تطوير شركة{" "}
+              <a
+                href={zeroMedia.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {zeroMedia.name}
+              </a>
+            </>
+          )}
+        </p>
         <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           {en ? "Back to top" : "العودة للأعلى"}
           <ArrowUp />

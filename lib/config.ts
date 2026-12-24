@@ -6,6 +6,11 @@ export const company = {
   facebook:
     "https://www.facebook.com/share/1JYJz1SJBb/?mibextid=wwXIfr",
 };
+export const zeroMedia = {
+  name: "Zero Media",
+  instagram:
+    "https://www.instagram.com/zeromedia.ads.agency?knvt=MXM5amJzeHI1eHZjbw==",
+};
 export const preview = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1";
 export const paths = [
   "",
