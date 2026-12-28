@@ -52,7 +52,7 @@ export function Applications({
               className="use"
               href={url(en, only ? 3 : 1) + "?sector=" + i}
             >
-              <div className={"shot shot" + i}>
+              <div className={"shot shot" + i + " mediaFrame"}>
                 <img
                   src={sectorShots[i]}
                   alt=""
@@ -86,8 +86,8 @@ export function Applications({
 export function Story({ en }: { en: boolean }) {
   const t = (ar: string, eng: string) => (en ? eng : ar);
   return (
-    <div className="feature companyBand">
-      <div className="spools" />
+    <div className="feature companyBand showcaseBleed showcaseBleed--split">
+      <div className="spools mediaFrame" />
       <div className="copy">
         <div className="eyebrow">
           {t("عن وردة　 /　 حلب، سوريا", "OUR STORY　 /　 ALEPPO, SYRIA")}
@@ -335,14 +335,14 @@ export function End({ en }: { en: boolean }) {
               }
             >
               <img
-                className="zmOnDark"
-                src={zeroMedia.logoLight}
-                alt="Zero Media"
+                className="zmGold"
+                src={zeroMedia.logoGold}
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
               <img
-                className="zmOnLight"
+                className="zmBlack"
                 src={zeroMedia.logoDark}
                 alt="Zero Media"
                 loading="lazy"

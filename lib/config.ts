@@ -11,8 +11,8 @@ export const zeroMedia = {
   name: "Zero Media",
   instagram:
     "https://www.instagram.com/zeromedia.ads.agency?knvt=MXM5amJzeHI1eHZjbw==",
-  logoLight: "/images/zero-media-light.webp",
-  logoDark: "/images/zero-media-dark.webp",
+  logoGold: "/images/zero-media.png",
+  logoDark: "/images/zero-media-black.webp",
 };
 export const sectorShots = [
   "",

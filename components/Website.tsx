@@ -27,6 +27,7 @@ import { Applications, Story, Questions, End, Planner } from "./Collection";
 import { SocialLinks } from "./SocialLinks";
 import catalog from "../lib/catalog.json";
 import Studio from "./Studio";
+import WireBackdrop from "./WireBackdrop";
 import { CataloguePortal, DocumentHub, DocumentViewer } from "./Documents";
 import {
   cataloguePortalPage,
@@ -162,7 +163,13 @@ export default function Website({ en, page }: ViewProps) {
           : page;
   const activeDoc = documentByPage(page);
   return (
-    <div data-view={page} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"}>
+    <div
+      data-view={page}
+      className="siteShell"
+      dir={en ? "ltr" : "rtl"}
+      lang={en ? "en" : "ar"}
+    >
+      <WireBackdrop />
       <Head>
         <title>
           {nav[page]} | {t("وردة للكابلات", "Wardeh Cables")}
@@ -321,7 +328,7 @@ export default function Website({ en, page }: ViewProps) {
               <h2>{t("كابلات لمشروعك", "Cables for your project")}</h2>
               <Applications en={en} items={products} />
             </div>
-            <div className="studioBlock">
+            <div className="studioBlock showcaseBleed">
               <Studio
                 key={String(en)}
                 en={en}
@@ -333,7 +340,11 @@ export default function Website({ en, page }: ViewProps) {
             <Questions en={en} />
           </>
         )}
-        {page === 5 && <Studio key={String(en)} en={en} cta={cta(browse, 1)} />}
+        {page === 5 && (
+          <div className="studioBlock showcaseBleed">
+            <Studio key={String(en)} en={en} cta={cta(browse, 1)} />
+          </div>
+        )}
         {page === 1 && (
           <section>
             {badge(products.length || failed || !loaded ? label : empty)}
@@ -358,7 +369,7 @@ export default function Website({ en, page }: ViewProps) {
                 >
                   {p.image ? (
                     <img
-                      className="product-image"
+                      className="product-image mediaFrame"
                       alt={p[en ? "en" : "ar"]}
                       src={p.image}
                     />
@@ -413,7 +424,7 @@ export default function Website({ en, page }: ViewProps) {
                   {cta(t("عودة", "Back"), 1, query(sector), "text")}
                 </div>
               </div>
-              <div className="slot">
+              <div className="slot mediaFrame">
                 {selected?.image ? (
                   <img
                     className="size-full object-contain"
@@ -448,13 +459,57 @@ export default function Website({ en, page }: ViewProps) {
                 </p>
                 <p>
                   {t(
+                    "تأسست وردة بهدف واضح: كابلات يعتمد عليها الفنيون والمقاولون — من اختيار المواصفات المناسبة إلى تسليم موثوق لمشروعك.",
+                    "Wardeh was built on a simple mission: cable solutions professionals can rely on — from choosing the right specification to dependable delivery for your project.",
+                  )}
+                </p>
+                <p>
+                  {t(
                     "شاركنا طبيعة الاستخدام والأطوال المطلوبة. نراجع معك المواصفات ونوضّح الخيارات المتاحة قبل تأكيد الطلب.",
                     "Tell us about the application and lengths you need. We review the specifications and available options with you before you order.",
                   )}
                 </p>
+                <ul className="aboutPillars">
+                  {(
+                    en
+                      ? [
+                          [
+                            "Quality you can verify",
+                            "Products held to strict performance standards — no shortcuts on infrastructure.",
+                          ],
+                          [
+                            "Fast turnaround",
+                            "Responsive quoting and organised delivery for project timelines.",
+                          ],
+                          [
+                            "Direct, personal service",
+                            "Clear communication, honest pricing, and long-term relationships.",
+                          ],
+                        ]
+                      : [
+                          [
+                            "منتجات بجودة يمكن التحقق منها",
+                            "معايير أداء صارمة في الاختيار والتوريد — بلا اختصارات في البنية التحتية.",
+                          ],
+                          [
+                            "سرعة في التجهيز والتسليم",
+                            "استجابة سريعة لعروض الأسعار وتنظيم التوريد حسب جدول مشروعك.",
+                          ],
+                          [
+                            "خدمة مباشرة وشخصية",
+                            "تواصل واضح، أسعار شفافة، وشراكات طويلة الأمد مع العملاء.",
+                          ],
+                        ]
+                  ).map(([title, body]) => (
+                    <li key={title}>
+                      <strong>{title}</strong>
+                      <span>{body}</span>
+                    </li>
+                  ))}
+                </ul>
                 {cta(quote, 3)}
               </div>
-              <div className="factoryPic" />
+              <div className="factoryPic mediaFrame" />
             </div>
           </section>
         )}

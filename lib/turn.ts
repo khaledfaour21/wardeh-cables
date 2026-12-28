@@ -25,8 +25,18 @@ export function mount(canvas: HTMLCanvasElement) {
   function paint() {
     const img = frame(index());
     if (img.complete && img.naturalWidth) {
-      ctx.clearRect(0, 0, 800, 800);
-      ctx.drawImage(img, 0, 0, 800, 800);
+      const cw = 800;
+      const ch = 800;
+      const nw = img.naturalWidth;
+      const nh = img.naturalHeight;
+      const scale = Math.min(cw / nw, ch / nh);
+      const w = nw * scale;
+      const h = nh * scale;
+      const edge = rtl();
+      const x = edge ? cw - w : 0;
+      const y = ch - h;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, x, y, w, h);
     }
     for (const j of [-1, 1]) frame(((index() + 24 + j) % 24) + spread);
   }

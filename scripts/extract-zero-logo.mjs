@@ -21,24 +21,34 @@ async function rasterize(pdfPath, outName, scale = 4) {
     .toBuffer();
   const meta = await sharp(trimmed).metadata();
   const targetH = 80;
-  const w = meta.width && meta.height ? Math.round((meta.width / meta.height) * targetH) : undefined;
+  const w =
+    meta.width && meta.height
+      ? Math.round((meta.width / meta.height) * targetH)
+      : undefined;
   await sharp(trimmed)
-    .resize({ height: targetH, width: w, fit: "inside", withoutEnlargement: false })
+    .resize({
+      height: targetH,
+      width: w,
+      fit: "inside",
+      withoutEnlargement: false,
+    })
     .webp({ quality: 92 })
     .toFile(path.join(outDir, outName));
 }
 
-const base =
-  process.argv[2] ||
-  path.join(
-    process.env.USERPROFILE || "",
-    ".cursor",
-    "projects",
-    "d-zero-media-wardah-website",
-    "attachments",
-    "115f5e51-4b72-491f-b81d-c76ee3e80734",
-  );
+const attachDir = path.join(
+  process.env.USERPROFILE || "",
+  ".cursor",
+  "projects",
+  "d-zero-media-wardah-website",
+  "attachments",
+  "115f5e51-4b72-491f-b81d-c76ee3e80734",
+);
 
-await rasterize(path.join(base, "white.pdf"), "zero-media-light.webp");
-await rasterize(path.join(base, "black.pdf"), "zero-media-dark.webp");
-console.log("saved logos to", outDir);
+const blackPdf = path.join(attachDir, "black.pdf");
+if (!fs.existsSync(blackPdf)) {
+  console.error("Missing", blackPdf);
+  process.exit(1);
+}
+await rasterize(blackPdf, "zero-media-black.webp");
+console.log("saved zero-media-black.webp");
