@@ -501,12 +501,20 @@ textarea {
 textarea {
   height: 90px;
 }
-.two > div > a[href^="tel:"] {
-  display: inline-block;
-  font-size: clamp(1.35rem, 4.5vw, 1.875rem);
+.two > div > a[href^="tel:"],
+.two > div > a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
   font-weight: 700;
   text-decoration: none;
-  margin: 0.5rem 0 1rem;
+  margin: 0.35rem 0 0.75rem;
+  direction: ltr;
+}
+.two > div > a[href^="tel:"] {
+  font-size: clamp(1.35rem, 4.5vw, 1.875rem);
+  margin: 0.5rem 0 0.35rem;
 }
 form .btn {
   width: 100%;
@@ -824,9 +832,12 @@ article .actions {
   font-size: 17px;
 }
 .sectors {
-  height: 128px;
+  min-height: 128px;
+  height: auto;
   background: var(--bg);
-  padding: 0 5vw;
+  padding: 16px 5vw;
+  gap: 12px 20px;
+  flex-wrap: wrap;
 }
 .sectors strong {
   font-size: 18px;
@@ -844,8 +855,36 @@ article .actions {
   color: var(--accent);
   letter-spacing: 0.08em;
 }
-.sectors a svg:not(.arrow) {
-  display: none;
+.sectorIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  flex: none;
+}
+.sectorIcon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+.sectorLabel {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.sectorsLead {
+  flex: 0 1 auto;
+  min-width: 11rem;
+  max-width: 16rem;
+  line-height: 1.35;
+}
+.sectorLink {
+  flex: 1 1 0;
+  min-width: min(100%, 200px);
 }
 .sectors a .arrow,
 .card .arrow {
@@ -1448,24 +1487,25 @@ main > .uses {
 }
 .shot,
 .spools {
-  background: url(/images/factory.png) no-repeat;
-  background-size: 202% auto;
-  aspect-ratio: 1.35;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0e1013;
   transition: transform 0.55s;
+}
+.light .shot {
+  background: #ddd9d2;
 }
 .shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
-.shot1 {
-  background-position: left bottom;
-}
-.shot2 {
-  background-position: right bottom;
-}
-.shot3 {
-  background-position: left top;
+.spools {
+  background: url(/images/factory.png) no-repeat;
+  background-size: 202% auto;
+  background-position: right top;
+  aspect-ratio: 1.12;
 }
 .use:hover .shot {
   transform: scale(1.045);
@@ -1713,15 +1753,51 @@ footer svg {
 .two .socialLinks {
   margin-top: 1.35rem;
 }
-.endTop > div:last-child {
+.endTop {
+  align-items: start;
+}
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.footerNav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.footerNav a {
+  display: block;
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.footerContact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
   justify-self: end;
 }
-.endBottom > * {
-  margin: 0;
-  font-size: 14px;
+.footerContact a,
+.footerContact .footerQuote {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+}
+.footerQuote {
+  font-weight: 700;
+  color: var(--accent);
 }
 .endCredit {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 0.85rem;
   width: 100%;
   margin: 0;
   text-align: center;
@@ -1730,10 +1806,58 @@ footer svg {
   line-height: 1.55;
   unicode-bidi: plaintext;
 }
-.endCredit a {
-  display: inline;
-  font-weight: 700;
+.endCreditLogo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
   margin-bottom: 0;
+}
+.endCreditLogo img {
+  height: clamp(26px, 2.6vw, 34px);
+  width: auto;
+  max-width: min(148px, 42vw);
+  object-fit: contain;
+}
+.zmOnLight {
+  display: none;
+}
+.light .zmOnDark {
+  display: none;
+}
+.light .zmOnLight {
+  display: inline-block;
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .endTop {
+    grid-template-columns: 1.05fr 0.9fr 1fr;
+    gap: clamp(20px, 3vw, 40px);
+  }
+  .footerNav a {
+    font-size: 14px;
+  }
+  .sectors a {
+    font-size: 18px;
+    padding-inline: 1.8vw;
+  }
+  .sectorsLead {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1023px) {
+  .endTop {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 36px;
+  }
+  .footerBrand {
+    grid-column: 1 / -1;
+  }
+  .footerContact {
+    justify-self: start;
+  }
+}
+.endBottom > * {
+  margin: 0;
+  font-size: 14px;
 }
 @media (max-width: 760px) {
   .uses,
@@ -1742,6 +1866,31 @@ footer svg {
   .singleUse .use {
     grid-template-columns: 100%;
     gap: 24px;
+  }
+  .footerContact,
+  .footerBrand {
+    grid-column: auto;
+  }
+  .sectors {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 6vw;
+  }
+  .sectorsLead {
+    max-width: none;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .sectorLink {
+    width: 100%;
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+    min-height: auto;
+    height: auto;
+  }
+  .sectorLink + .sectorLink {
+    margin-top: 2px;
   }
   .singleUse .useBody {
     padding: 0 22px 24px;

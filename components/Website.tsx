@@ -5,6 +5,10 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Box,
+  Building2,
+  Factory,
+  Home,
+  Mail,
   Menu,
   Moon,
   Sun,
@@ -276,16 +280,24 @@ export default function Website({ en, page }: ViewProps) {
               </article>
             </div>
             <div className="sectors">
-              <strong>
+              <strong className="sectorsLead">
                 {t("اختر حسب الاستخدام", "Browse by application")}
               </strong>
-              {[1, 2, 3].map((i) => (
-                <Link href={path(1) + query(i)} key={i}>
-                  <b>0{i}</b>
-                  {applications[i][+en]}
-                  <Arrow />
-                </Link>
-              ))}
+              {[1, 2, 3].map((i) => {
+                const Icon = [Home, Building2, Factory][i - 1];
+                return (
+                  <Link href={path(1) + query(i)} key={i} className="sectorLink">
+                    <span className="sectorIcon" aria-hidden>
+                      <Icon />
+                    </span>
+                    <span className="sectorLabel">
+                      <b>0{i}</b>
+                      {applications[i][+en]}
+                    </span>
+                    <Arrow />
+                  </Link>
+                );
+              })}
             </div>
             <div className="collection">
               {badge(t("حلول وردة", "APPLICATIONS"))}
@@ -445,6 +457,10 @@ export default function Website({ en, page }: ViewProps) {
                 </p>
                 <a href={"tel:+" + company.phone} dir="ltr">
                   +963 944 620 502
+                </a>
+                <a href={"mailto:" + company.email} dir="ltr">
+                  <Mail aria-hidden />
+                  {company.email}
                 </a>
                 <p>{t("حلب، سوريا", "Aleppo, Syria")}</p>
                 <SocialLinks en={en} />

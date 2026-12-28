@@ -1,7 +1,21 @@
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Plus, ArrowUp, Phone, MapPin } from "lucide-react";
-import { url, applications, company, zeroMedia, Product } from "../lib/config";
+import {
+  ArrowRight,
+  Plus,
+  ArrowUp,
+  Phone,
+  MapPin,
+  Mail,
+} from "lucide-react";
+import {
+  url,
+  applications,
+  company,
+  zeroMedia,
+  sectorShots,
+  Product,
+} from "../lib/config";
 import { SocialLinks } from "./SocialLinks";
 const info = [
   ["", ""],
@@ -32,7 +46,6 @@ export function Applications({
       {[1, 2, 3]
         .filter((i) => !only || only === i)
         .map((i) => {
-          const p = items.find((v) => v.sector === i);
           return (
             <Link
               key={i}
@@ -40,7 +53,12 @@ export function Applications({
               href={url(en, only ? 3 : 1) + "?sector=" + i}
             >
               <div className={"shot shot" + i}>
-                {p?.image && <img src={p.image} alt="" />}
+                <img
+                  src={sectorShots[i]}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="useBody">
                 <div className="useHead">
@@ -248,7 +266,7 @@ export function End({ en }: { en: boolean }) {
   return (
     <footer>
       <div className="endTop">
-        <div>
+        <div className="footerBrand">
           <b dir="ltr">
             WARDEH <span>CABLES</span>
           </b>
@@ -258,7 +276,7 @@ export function End({ en }: { en: boolean }) {
           </small>
           <SocialLinks en={en} />
         </div>
-        <div>
+        <nav className="footerNav" aria-label={en ? "Site links" : "روابط الموقع"}>
           {(en
             ? [
                 "Home",
@@ -281,13 +299,17 @@ export function End({ en }: { en: boolean }) {
               {l}
             </Link>
           ))}
-        </div>
-        <div>
+        </nav>
+        <div className="footerContact">
           <a href={"tel:+" + company.phone} dir="ltr">
             <Phone />
             +963 944 620 502
           </a>
-          <Link href={url(en, 3)}>
+          <a href={"mailto:" + company.email} dir="ltr">
+            <Mail />
+            {company.email}
+          </a>
+          <Link href={url(en, 3)} className="footerQuote">
             {en ? "Request a quote" : "اطلب عرض سعر"}
             <ArrowRight className="arrow" />
           </Link>
@@ -305,29 +327,39 @@ export function End({ en }: { en: boolean }) {
           </button>
         </div>
         <p className="endCredit">
-          {en ? (
-            <>
-              Website by{" "}
-              <a
-                href={zeroMedia.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {zeroMedia.name}
-              </a>
-            </>
-          ) : (
-            <>
-              الموقع من تطوير شركة{" "}
-              <a
-                href={zeroMedia.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {zeroMedia.name}
-              </a>
-            </>
-          )}
+          <span>
+            {en ? "Website by" : "الموقع من تطوير شركة"}
+          </span>
+          <a
+            className="endCreditLogo"
+            href={zeroMedia.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={
+              en
+                ? "Zero Media on Instagram"
+                : "Zero Media على إنستغرام"
+            }
+          >
+            <img
+              className="zmOnDark"
+              src={zeroMedia.logoLight}
+              alt="Zero Media"
+              width={132}
+              height={36}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className="zmOnLight"
+              src={zeroMedia.logoDark}
+              alt=""
+              width={132}
+              height={36}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </p>
       </div>
     </footer>
