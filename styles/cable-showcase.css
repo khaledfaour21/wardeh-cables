@@ -1,5 +1,53 @@
 /* Cable 3D showcase only — loaded from _app.tsx */
 
+.cableShowcase .viewer {
+  background: transparent;
+}
+.cableShowcase .viewer .orbit {
+  display: none;
+}
+.cableShowcase .viewer .viewerWireBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.92;
+}
+.light .cableShowcase .viewer .viewerWireBg {
+  opacity: 0.72;
+}
+.cableShowcase .viewer .viewerWireBg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cableShowcase .viewer .viewerWireBg .wireMesh path {
+  fill: none;
+  stroke: url(#viewerWireCopper);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.38;
+}
+.light .cableShowcase .viewer .viewerWireBg .wireMesh path {
+  stroke-width: 1.2;
+  opacity: 0.32;
+}
+.cableShowcase .viewer .viewerWireBg .wireArcs path {
+  fill: none;
+  stroke: url(#viewerWireCopper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+  stroke-dasharray: 0.06 0.94;
+  animation: wireDrift 56s linear infinite;
+}
+.light .cableShowcase .viewer .viewerWireBg .wireArcs path {
+  opacity: 0.48;
+}
+
 @media (min-width: 769px) {
   .cableShowcase {
     width: 100vw;
@@ -19,18 +67,25 @@
     align-self: stretch;
     overflow: hidden;
     border-radius: 0;
+    container-type: size;
   }
   .cableShowcase .viewer canvas.cycles {
     inset: auto auto 0 0;
-    width: min(100%, calc(100svh - 120px));
-    height: min(100%, calc(100svh - 120px));
-    max-width: 100%;
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
+    max-width: none;
     object-fit: contain;
     object-position: left bottom;
   }
   [dir="rtl"] .cableShowcase .viewer canvas.cycles {
-    inset: auto 0 0 auto;
+    inset: auto auto 0 -1px;
+    width: calc(min(100cqw, 100cqh) + 1px);
     object-position: right bottom;
+    transform: scaleX(-1);
+  }
+  [dir="ltr"] .cableShowcase .viewer canvas.cycles {
+    inset: auto 0 0 auto;
+    object-position: left bottom;
   }
   .cableShowcase .viewer .orbit {
     top: 43%;
@@ -39,16 +94,23 @@
     transform: translate(-50%, -50%);
   }
   .cableShowcase .viewer .controls {
-    top: calc(44% + min(17vw, 24vh) + 12px);
+    top: clamp(16px, 3vh, 28px);
     bottom: auto;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    left: auto;
+    right: clamp(16px, 2.2vw, 32px);
+    transform: none;
   }
   .cableShowcase .story,
   [dir="ltr"] .cableShowcase .story {
     padding: 5vh clamp(28px, 5vw, 72px);
     align-self: center;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1180px) {
+  .cableShowcase .viewer .controls {
+    top: clamp(12px, 2.4vh, 22px);
+    right: clamp(12px, 2vw, 24px);
   }
 }
 
@@ -61,11 +123,24 @@
     top: 49%;
     left: 50%;
   }
-  .cableShowcase .viewer .controls {
-    top: auto;
-    bottom: 6%;
-  }
   .cableShowcase .viewer canvas.cycles {
+    inset: auto auto 0 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
     object-position: center bottom;
+  }
+  [dir="rtl"] .cableShowcase .viewer canvas.cycles {
+    inset: auto auto 0 -1px;
+    width: calc(100% + 1px);
+    object-position: center bottom;
+    transform: scaleX(-1);
+  }
+  .cableShowcase .viewer .controls {
+    top: clamp(12px, 2.6vh, 22px);
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { RotateCcw, RotateCw, Layers } from "lucide-react";
+import { WireBackdropGraphic } from "./WireBackdrop";
 type Engine = { act: (op: number | string) => void; dispose: () => void };
 const parts = [
   [
@@ -30,9 +31,11 @@ const parts = [
 export default function Studio({
   en,
   cta,
+  wireBg,
 }: {
   en: boolean;
   cta: React.ReactNode;
+  wireBg?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null),
     model = useRef<Engine | null>(null);
@@ -138,6 +141,11 @@ export default function Studio({
         </div>
       </div>
       <div ref={ref} className="viewer">
+        {wireBg && (
+          <div className="viewerWireBg" aria-hidden>
+            <WireBackdropGraphic prefix="viewerWire" />
+          </div>
+        )}
         <div className="orbit pointer-events-none" />
         {!ready && (
           <span className="absolute inset-0 grid place-items-center">

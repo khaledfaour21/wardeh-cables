@@ -6,7 +6,7 @@ function meshLines(w: number, h: number, cols: number, rows: number) {
   const jitter = (n: number) => n + (Math.sin(n * 12.989) % 1) * 28 - 14;
 
   for (let r = 0; r < rows; r++) {
-  for (let c = 0; c < cols - 1; c++) {
+    for (let c = 0; c < cols - 1; c++) {
       const x1 = jitter(xs[c]);
       const y1 = jitter(ys[r]);
       const x2 = jitter(xs[c + 1]);
@@ -46,38 +46,46 @@ const arcs = [
   "M1200,-80 C1080,200 1240,380 1160,560 S960,820 1020,1040",
 ];
 
+export function WireBackdropGraphic({ prefix = "wire" }: { prefix?: string }) {
+  const copper = `${prefix}Copper`;
+  const glow = `${prefix}Glow`;
+  return (
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id={copper} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#a65a28" />
+          <stop offset="45%" stopColor="#e8a85c" />
+          <stop offset="100%" stopColor="#7a4520" />
+        </linearGradient>
+        <radialGradient id={glow} cx="50%" cy="50%" r="65%">
+          <stop offset="0%" stopColor="#d4894a" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="1000" fill={`url(#${glow})`} />
+      <g className="wireMesh">
+        {mesh.map((d, i) => (
+          <path key={`m${i}`} d={d} pathLength={1} />
+        ))}
+      </g>
+      <g className="wireArcs">
+        {arcs.map((d, i) => (
+          <path
+            key={`a${i}`}
+            d={d}
+            pathLength={1}
+            style={{ animationDelay: `${i * -12}s` }}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 export default function WireBackdrop() {
   return (
     <div className="wireBackdrop" aria-hidden>
-      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="wireCopper" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#a65a28" />
-            <stop offset="45%" stopColor="#e8a85c" />
-            <stop offset="100%" stopColor="#7a4520" />
-          </linearGradient>
-          <radialGradient id="wireGlow" cx="50%" cy="50%" r="65%">
-            <stop offset="0%" stopColor="#d4894a" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#000" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1600" height="1000" fill="url(#wireGlow)" />
-        <g className="wireMesh">
-          {mesh.map((d, i) => (
-            <path key={`m${i}`} d={d} pathLength={1} />
-          ))}
-        </g>
-        <g className="wireArcs">
-          {arcs.map((d, i) => (
-            <path
-              key={`a${i}`}
-              d={d}
-              pathLength={1}
-              style={{ animationDelay: `${i * -12}s` }}
-            />
-          ))}
-        </g>
-      </svg>
+      <WireBackdropGraphic />
     </div>
   );
 }

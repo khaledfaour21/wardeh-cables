@@ -332,6 +332,7 @@ export default function Website({ en, page }: ViewProps) {
               <Studio
                 key={String(en)}
                 en={en}
+                wireBg
                 cta={cta(t("عرض التجربة", "Open viewer"), 5)}
               />
             </div>
@@ -342,7 +343,12 @@ export default function Website({ en, page }: ViewProps) {
         )}
         {page === 5 && (
           <div className="studioBlock cableShowcase">
-            <Studio key={String(en)} en={en} cta={cta(browse, 1)} />
+            <Studio
+              key={String(en)}
+              en={en}
+              wireBg
+              cta={cta(browse, 1)}
+            />
           </div>
         )}
         {page === 1 && (
