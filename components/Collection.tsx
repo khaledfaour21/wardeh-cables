@@ -318,16 +318,6 @@ export function End({ en }: { en: boolean }) {
         </div>
       </div>
       <div className="endBottom">
-        <div className="endBottomBar">
-          <small>© {new Date().getFullYear()} Wardeh Cables</small>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            {en ? "Back to top" : "العودة للأعلى"}
-            <ArrowUp />
-          </button>
-        </div>
         <div className="endCreditWrap">
           <p className="endCredit">
             <span className="endCreditText">
@@ -354,12 +344,22 @@ export function End({ en }: { en: boolean }) {
               <img
                 className="zmOnLight"
                 src={zeroMedia.logoDark}
-                alt=""
+                alt="Zero Media"
                 loading="lazy"
                 decoding="async"
               />
             </a>
           </p>
+        </div>
+        <div className="endBottomBar">
+          <small>© {new Date().getFullYear()} Wardeh Cables</small>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            {en ? "Back to top" : "العودة للأعلى"}
+            <ArrowUp />
+          </button>
         </div>
       </div>
     </footer>

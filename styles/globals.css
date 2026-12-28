@@ -1656,7 +1656,12 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 14px;
+  gap: 16px;
+}
+.endBottom .endCreditWrap {
+  order: -1;
+  padding-top: 0;
+  padding-bottom: 4px;
 }
 .result output {
   font-size: 24px;
@@ -1812,21 +1817,21 @@ footer svg {
   margin-bottom: 0;
 }
 .endCreditLogo img {
-  display: block;
+  display: none;
   height: clamp(28px, 3.2vw, 38px);
   width: auto;
   max-width: min(200px, 72vw);
   object-fit: contain;
   object-position: center;
 }
-.zmOnLight {
+.endCreditLogo .zmOnDark {
+  display: block;
+}
+.light .endCreditLogo .zmOnDark {
   display: none;
 }
-.light .zmOnDark {
-  display: none;
-}
-.light .zmOnLight {
-  display: inline-block;
+.light .endCreditLogo .zmOnLight {
+  display: block;
 }
 @media (min-width: 1024px) and (max-width: 1280px) {
   .endTop {
