@@ -365,34 +365,70 @@ p {
   width: 19px;
 }
 .sectors {
-  height: 135px;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  height: auto;
+  min-height: 0;
   border-top: 1px solid var(--line);
-  background: var(--panel);
-  padding-inline: 6vw;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--panel) 90%, transparent),
+    var(--bg)
+  );
+  padding: 22px 5vw 26px;
 }
-.sectors > * {
-  flex: 1;
-}
-.sectors strong {
+.sectorsLead {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+  font-weight: 700;
   color: var(--sub);
-  font-size: 19px;
 }
-.sectors a {
-  height: 53px;
-  border-inline-start: 1px solid var(--line);
-  padding-inline: 3vw;
-  gap: 20px;
-  font-size: 23px;
+.sectorsRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
 }
-.sectors svg:first-child {
-  width: 34px;
-  height: 34px;
-  color: var(--accent);
+.sectorLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 min(220px, 100%);
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--line) 65%, var(--accent) 28%);
+  background: color-mix(in srgb, var(--glass) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  box-shadow:
+    0 12px 36px color-mix(in srgb, #000 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.55vw, 1.28rem);
+  font-weight: 700;
+  min-height: 58px;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.light .sectorLink {
+  background: color-mix(in srgb, var(--panel) 62%, transparent);
+  box-shadow:
+    0 10px 28px #21190014,
+    inset 0 1px 0 #ffffffb8;
+}
+.sectorLink:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 .sectors .arrow {
   margin-inline-start: auto;
-  width: 22px;
+  width: 20px;
+  flex: none;
 }
 section {
   padding: 6vh 6vw;
@@ -626,30 +662,14 @@ form .btn {
     height: 37px;
   }
   .sectors {
-    height: auto;
-    flex-wrap: wrap;
-    padding: 20px 4vw;
+    padding: 18px 4vw 22px;
   }
-  .sectors strong {
-    flex-basis: 100%;
-    font-size: 15px;
-    margin-bottom: 15px;
-  }
-  .sectors a {
-    font-size: 15px;
-    gap: 6px;
+  .sectorsRail {
     flex-direction: column;
-    height: auto;
   }
-  .sectors a:first-of-type {
-    border: 0;
-  }
-  .sectors svg:first-child {
-    width: 24px;
-    height: 24px;
-  }
-  .sectors .arrow {
-    display: none;
+  .sectorLink {
+    width: 100%;
+    font-size: 1.05rem;
   }
   .cards {
     gap: 20px;
@@ -831,60 +851,31 @@ article .actions {
 .explore {
   font-size: 17px;
 }
-.sectors {
-  min-height: 128px;
-  height: auto;
-  background: var(--bg);
-  padding: 16px 5vw;
-  gap: 12px 20px;
-  flex-wrap: wrap;
+.sectorIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  flex: none;
 }
-.sectors strong {
-  font-size: 18px;
+.sectorIcon svg {
+  width: 23px;
+  height: 23px;
+  color: var(--accent);
 }
-.sectors a {
-  position: relative;
-  padding: 0 2.6vw;
-  gap: 15px;
-  font-size: 21px;
+.sectorLabel {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
 }
-.sectors a b,
 .part b,
 .arch span {
   font: 500 15px Tajawal;
   color: var(--accent);
   letter-spacing: 0.08em;
-}
-.sectorIcon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  flex: none;
-}
-.sectorIcon svg {
-  width: 22px;
-  height: 22px;
-  color: var(--accent);
-}
-.sectorLabel {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-}
-.sectorsLead {
-  flex: 0 1 auto;
-  min-width: 11rem;
-  max-width: 16rem;
-  line-height: 1.35;
-}
-.sectorLink {
-  flex: 1 1 0;
-  min-width: min(100%, 200px);
 }
 .sectors a .arrow,
 .card .arrow {
@@ -1792,31 +1783,41 @@ footer svg {
   font-weight: 700;
   color: var(--accent);
 }
+.endCreditWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
 .endCredit {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem 0.85rem;
-  width: 100%;
+  gap: 0.5rem;
   margin: 0;
   text-align: center;
   color: var(--sub);
   font-size: 14px;
-  line-height: 1.55;
-  unicode-bidi: plaintext;
+  line-height: 1.5;
+}
+.endCreditText {
+  display: block;
 }
 .endCreditLogo {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   line-height: 0;
   margin-bottom: 0;
 }
 .endCreditLogo img {
-  height: clamp(26px, 2.6vw, 34px);
+  display: block;
+  height: clamp(28px, 3.2vw, 38px);
   width: auto;
-  max-width: min(148px, 42vw);
+  max-width: min(200px, 72vw);
   object-fit: contain;
+  object-position: center;
 }
 .zmOnLight {
   display: none;
@@ -1835,12 +1836,8 @@ footer svg {
   .footerNav a {
     font-size: 14px;
   }
-  .sectors a {
-    font-size: 18px;
-    padding-inline: 1.8vw;
-  }
-  .sectorsLead {
-    font-size: 16px;
+  .sectorLink {
+    font-size: 1.05rem;
   }
 }
 @media (max-width: 1023px) {
@@ -1872,25 +1869,7 @@ footer svg {
     grid-column: auto;
   }
   .sectors {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 18px 6vw;
-  }
-  .sectorsLead {
-    max-width: none;
-    width: 100%;
-    margin-bottom: 4px;
-  }
-  .sectorLink {
-    width: 100%;
-    border-inline-start: 0;
-    border-top: 1px solid var(--line);
-    padding: 14px 0 0;
-    min-height: auto;
-    height: auto;
-  }
-  .sectorLink + .sectorLink {
-    margin-top: 2px;
+    padding: 18px 6vw 22px;
   }
   .singleUse .useBody {
     padding: 0 22px 24px;
@@ -1933,6 +1912,78 @@ footer svg {
 }
 .docHub {
   padding: 6vh 6vw 10vh;
+}
+.glassPanel {
+  border-radius: clamp(16px, 2vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--accent) 22%);
+  background: color-mix(in srgb, var(--glass) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    0 20px 50px color-mix(in srgb, #000 32%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+}
+.light .glassPanel {
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  box-shadow: 0 16px 40px #21190016, inset 0 1px 0 #fffc;
+}
+.glassInset {
+  border-radius: clamp(14px, 1.8vw, 20px);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+.cataloguePortal {
+  padding: 6vh 6vw 10vh;
+}
+.cataloguePortalHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.65fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+.cataloguePortalList {
+  margin: 0 0 1.5rem;
+  padding: 0 1.25rem 0 0;
+  color: var(--sub);
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+.cataloguePortalList li {
+  margin-bottom: 0.45rem;
+}
+.cataloguePortalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cataloguePortalGhost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.cataloguePortalVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.cataloguePortalVisual svg {
+  width: 56px;
+  height: 56px;
+}
+@media (max-width: 900px) {
+  .cataloguePortalHero {
+    grid-template-columns: 1fr;
+  }
+  .cataloguePortalVisual {
+    min-height: 160px;
+  }
 }
 .docPageTitle,
 .docReadTitle,

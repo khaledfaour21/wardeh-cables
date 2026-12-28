@@ -32,6 +32,7 @@ export const paths = [
   "quality-guide",
   "product-guide",
   "catalogue",
+  "technical-catalogue",
 ];
 export const applications = [
   ["الكل", "All"],

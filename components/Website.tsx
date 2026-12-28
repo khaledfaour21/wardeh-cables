@@ -27,8 +27,12 @@ import { Applications, Story, Questions, End, Planner } from "./Collection";
 import { SocialLinks } from "./SocialLinks";
 import catalog from "../lib/catalog.json";
 import Studio from "./Studio";
-import { DocumentHub, DocumentViewer } from "./Documents";
-import { documentByPage, documentHubPage } from "../lib/documents";
+import { CataloguePortal, DocumentHub, DocumentViewer } from "./Documents";
+import {
+  cataloguePortalPage,
+  documentByPage,
+  documentHubPage,
+} from "../lib/documents";
 
 const Arrow = () => <ArrowRight className="arrow" aria-hidden />;
 export default function Website({ en, page }: ViewProps) {
@@ -45,6 +49,7 @@ export default function Website({ en, page }: ViewProps) {
         "Quality guide",
         "Product guide",
         "Catalogue",
+        "Technical catalogue",
       ]
     : [
         "الرئيسية",
@@ -57,6 +62,7 @@ export default function Website({ en, page }: ViewProps) {
         "دليل الجودة",
         "دليل المنتجات",
         "الكتالوج",
+        "الكتالوج الفني",
       ];
   const router = useRouter(),
     [menu, toggle] = useState(false),
@@ -147,7 +153,13 @@ export default function Website({ en, page }: ViewProps) {
   const display = products.filter((p) => !sector || sector === p.sector);
   const productLabel = selected?.[en ? "en" : "ar"];
   const navPage =
-    page === 4 ? 1 : page >= 7 && page <= 9 ? documentHubPage : page;
+    page === 4
+      ? 1
+      : page >= 7 && page <= 8
+        ? documentHubPage
+        : page === 10
+          ? cataloguePortalPage
+          : page;
   const activeDoc = documentByPage(page);
   return (
     <div data-view={page} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"}>
@@ -201,7 +213,7 @@ export default function Website({ en, page }: ViewProps) {
           </span>
         </Link>
         <nav className={menu ? "open" : ""}>
-          {[0, 1, 2, 6, 3, 5].map((i) => (
+          {[0, 1, 2, 6, 9, 3, 5].map((i) => (
             <Link
               key={i}
               href={path(i)}
@@ -280,24 +292,29 @@ export default function Website({ en, page }: ViewProps) {
               </article>
             </div>
             <div className="sectors">
-              <strong className="sectorsLead">
+              <p className="sectorsLead">
                 {t("اختر حسب الاستخدام", "Browse by application")}
-              </strong>
-              {[1, 2, 3].map((i) => {
-                const Icon = [Home, Building2, Factory][i - 1];
-                return (
-                  <Link href={path(1) + query(i)} key={i} className="sectorLink">
-                    <span className="sectorIcon" aria-hidden>
-                      <Icon />
-                    </span>
-                    <span className="sectorLabel">
-                      <b>0{i}</b>
-                      {applications[i][+en]}
-                    </span>
-                    <Arrow />
-                  </Link>
-                );
-              })}
+              </p>
+              <div className="sectorsRail">
+                {[1, 2, 3].map((i) => {
+                  const Icon = [Home, Building2, Factory][i - 1];
+                  return (
+                    <Link
+                      href={path(1) + query(i)}
+                      key={i}
+                      className="sectorLink"
+                    >
+                      <span className="sectorIcon" aria-hidden>
+                        <Icon />
+                      </span>
+                      <span className="sectorLabel">
+                        {applications[i][+en]}
+                      </span>
+                      <Arrow />
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
             <div className="collection">
               {badge(t("حلول وردة", "APPLICATIONS"))}
@@ -442,6 +459,7 @@ export default function Website({ en, page }: ViewProps) {
           </section>
         )}
         {page === documentHubPage && <DocumentHub en={en} />}
+        {page === cataloguePortalPage && <CataloguePortal en={en} />}
         {activeDoc && <DocumentViewer en={en} doc={activeDoc} />}
         {page === 3 && (
           <section>

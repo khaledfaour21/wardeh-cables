@@ -11,6 +11,8 @@ export type WardehDocument = {
 };
 
 export const documentHubPage = 6;
+export const cataloguePortalPage = 9;
+export const catalogueReadPage = 10;
 
 export const wardehDocuments: WardehDocument[] = [
   {
@@ -70,7 +72,7 @@ export const wardehDocuments: WardehDocument[] = [
     accent: "slate",
   },
   {
-    page: 9,
+    page: catalogueReadPage,
     slug: "catalogue",
     file: "/documents/catalogue.pdf",
     downloadName: {
@@ -98,6 +100,14 @@ export const wardehDocuments: WardehDocument[] = [
     accent: "ember",
   },
 ];
+
+export const libraryDocuments = wardehDocuments.filter(
+  (d) => d.slug !== "catalogue",
+);
+
+export const catalogueDocument = wardehDocuments.find(
+  (d) => d.slug === "catalogue",
+)!;
 
 export function documentByPage(page: number) {
   return wardehDocuments.find((d) => d.page === page);

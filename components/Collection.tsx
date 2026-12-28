@@ -282,6 +282,7 @@ export function End({ en }: { en: boolean }) {
                 "Home",
                 "Products",
                 "About us",
+                "Catalogue",
                 "Documents",
                 "Contact",
                 "Inside the cable",
@@ -290,12 +291,13 @@ export function End({ en }: { en: boolean }) {
                 "الرئيسية",
                 "المنتجات",
                 "عن وردة",
+                "الكتالوج",
                 "الوثائق",
                 "تواصل معنا",
                 "داخل الكابل",
               ]
           ).map((l, i) => (
-            <Link key={i} href={url(en, [0, 1, 2, 6, 3, 5][i])}>
+            <Link key={i} href={url(en, [0, 1, 2, 9, 6, 3, 5][i])}>
               {l}
             </Link>
           ))}
@@ -326,41 +328,39 @@ export function End({ en }: { en: boolean }) {
             <ArrowUp />
           </button>
         </div>
-        <p className="endCredit">
-          <span>
-            {en ? "Website by" : "الموقع من تطوير شركة"}
-          </span>
-          <a
-            className="endCreditLogo"
-            href={zeroMedia.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              en
-                ? "Zero Media on Instagram"
-                : "Zero Media على إنستغرام"
-            }
-          >
-            <img
-              className="zmOnDark"
-              src={zeroMedia.logoLight}
-              alt="Zero Media"
-              width={132}
-              height={36}
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              className="zmOnLight"
-              src={zeroMedia.logoDark}
-              alt=""
-              width={132}
-              height={36}
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </p>
+        <div className="endCreditWrap">
+          <p className="endCredit">
+            <span className="endCreditText">
+              {en ? "Website by" : "الموقع من تطوير شركة"}
+            </span>
+            <a
+              className="endCreditLogo"
+              href={zeroMedia.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={
+                en
+                  ? "Zero Media on Instagram"
+                  : "Zero Media على إنستغرام"
+              }
+            >
+              <img
+                className="zmOnDark"
+                src={zeroMedia.logoLight}
+                alt="Zero Media"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                className="zmOnLight"
+                src={zeroMedia.logoDark}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
