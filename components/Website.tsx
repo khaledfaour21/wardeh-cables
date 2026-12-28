@@ -328,7 +328,7 @@ export default function Website({ en, page }: ViewProps) {
               <h2>{t("كابلات لمشروعك", "Cables for your project")}</h2>
               <Applications en={en} items={products} />
             </div>
-            <div className="studioBlock showcaseBleed">
+            <div className="studioBlock cableShowcase">
               <Studio
                 key={String(en)}
                 en={en}
@@ -341,7 +341,7 @@ export default function Website({ en, page }: ViewProps) {
           </>
         )}
         {page === 5 && (
-          <div className="studioBlock showcaseBleed">
+          <div className="studioBlock cableShowcase">
             <Studio key={String(en)} en={en} cta={cta(browse, 1)} />
           </div>
         )}

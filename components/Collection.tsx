@@ -86,8 +86,8 @@ export function Applications({
 export function Story({ en }: { en: boolean }) {
   const t = (ar: string, eng: string) => (en ? eng : ar);
   return (
-    <div className="feature companyBand showcaseBleed showcaseBleed--split">
-      <div className="spools mediaFrame" />
+    <div className="feature companyBand">
+      <div className="spools" />
       <div className="copy">
         <div className="eyebrow">
           {t("عن وردة　 /　 حلب، سوريا", "OUR STORY　 /　 ALEPPO, SYRIA")}
