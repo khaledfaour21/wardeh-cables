@@ -458,10 +458,11 @@ p {
   top: 49%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(40vw, 60vh);
+  width: min(38vw, 54vh);
   aspect-ratio: 1;
   border: 1px solid var(--line);
   border-radius: 50%;
+  pointer-events: none;
 }
 .orbit:after,
 .orbit:before {
@@ -1729,7 +1730,7 @@ footer {
 }
 .viewer canvas.cycles {
   object-fit: contain;
-  object-position: left bottom;
+  object-position: center center;
 }
 /* Full-bleed cable / image showcases (desktop + tablet landscape) */
 @media (min-width: 769px) {
@@ -1751,6 +1752,18 @@ footer {
     align-self: stretch;
     overflow: hidden;
     border-radius: 0;
+  }
+  .showcaseBleed .viewer .orbit {
+    top: 49%;
+    left: 50%;
+    width: min(36vw, 50vh);
+  }
+  .showcaseBleed .viewer .controls {
+    top: calc(49% + min(18vw, 25vh) + 14px);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
   }
   .showcaseBleed .story,
   [dir="ltr"] .showcaseBleed .story {
@@ -1805,7 +1818,7 @@ footer {
 }
 [dir="rtl"] .viewer canvas.cycles {
   transform: scaleX(-1);
-  object-position: right bottom;
+  object-position: center center;
 }
 .viewer .controls {
   z-index: 3;

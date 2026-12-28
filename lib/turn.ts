@@ -22,6 +22,12 @@ export function mount(canvas: HTMLCanvasElement) {
     }
     return image;
   }
+  /** Matches `.orbit` hub (50% × 49%) — focal point on exposed conductors in frame 00. */
+  const HUB_X = 0.5;
+  const HUB_Y = 0.49;
+  const FOCUS_NX = 0.37;
+  const FOCUS_NY = 0.33;
+
   function paint() {
     const img = frame(index());
     if (img.complete && img.naturalWidth) {
@@ -29,12 +35,28 @@ export function mount(canvas: HTMLCanvasElement) {
       const ch = 800;
       const nw = img.naturalWidth;
       const nh = img.naturalHeight;
-      const scale = Math.min(cw / nw, ch / nh);
-      const w = nw * scale;
-      const h = nh * scale;
-      const edge = rtl();
-      const x = edge ? cw - w : 0;
-      const y = ch - h;
+      const hubX = cw * HUB_X;
+      const hubY = ch * HUB_Y;
+      let scale = Math.min(cw / nw, ch / nh);
+      const maxScale = scale * 1.1;
+      let w = nw * scale;
+      let h = nh * scale;
+      let x = hubX - FOCUS_NX * w;
+      let y = hubY - FOCUS_NY * h;
+      const bleed = () => {
+        if (x > 0) x = 0;
+        if (y + h < ch) y = ch - h;
+      };
+      bleed();
+      let drift = Math.hypot(x + FOCUS_NX * w - hubX, y + FOCUS_NY * h - hubY);
+      if (drift > 32 && scale < maxScale) {
+        scale = Math.min(maxScale, scale * 1.05);
+        w = nw * scale;
+        h = nh * scale;
+        x = hubX - FOCUS_NX * w;
+        y = hubY - FOCUS_NY * h;
+        bleed();
+      }
       ctx.clearRect(0, 0, cw, ch);
       ctx.drawImage(img, x, y, w, h);
     }
